@@ -1,0 +1,150 @@
+:root {
+  --teal-primary: #00f5ff;
+  --teal-light: #8dffff;
+  --teal-dark: #008b8b;
+  --bg-dark: #030707;
+  --glass: rgba(255, 255, 255, 0.04);
+  --glow: rgba(0, 245, 255, 0.45);
+}
+
+/* ===== GLOBAL ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+  background:
+    radial-gradient(circle at 20% 20%, #053333 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, #001a1a 0%, transparent 40%),
+    var(--bg-dark);
+  color: white;
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* ===== ROOT ===== */
+#root {
+  width: 100%;
+  max-width: 1300px;
+}
+
+/* ===== TITLE ===== */
+h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: var(--teal-primary);
+  text-shadow: 0 0 15px var(--glow);
+}
+
+/* ===== TABLE CONTAINER (NEW) ===== */
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 20px;
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 245, 255, 0.25);
+  box-shadow:
+    0 10px 40px rgba(0,0,0,0.6),
+    inset 0 0 20px rgba(0,245,255,0.08);
+}
+
+/* ===== TABLE ===== */
+.products-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 900px;
+}
+
+/* HEADER */
+.products-table th {
+  position: sticky;
+  top: 0;
+  background: rgba(0, 245, 255, 0.12);
+  color: var(--teal-light);
+  padding: 16px;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  backdrop-filter: blur(10px);
+}
+
+/* CELLS */
+.products-table td {
+  padding: 14px;
+  border-bottom: 1px solid rgba(0, 245, 255, 0.12);
+  transition: 0.25s ease;
+}
+
+/* ROW HOVER EFFECT */
+.products-table tbody tr {
+  transition: all 0.25s ease;
+}
+
+.products-table tbody tr:hover {
+  background: rgba(0, 245, 255, 0.08);
+  transform: scale(1.01);
+  box-shadow: 0 0 15px rgba(0,245,255,0.2);
+}
+
+/* PRICE STYLE */
+.products-table td:nth-child(3) {
+  color: #7dffff;
+  font-weight: 600;
+}
+
+/* RATING BADGE */
+.products-table td:nth-child(4) {
+  font-weight: 600;
+  color: #00ffd5;
+}
+
+/* IMAGE */
+.products-table img {
+  width: 60px;
+  border-radius: 10px;
+  transition: 0.3s ease;
+  box-shadow: 0 0 10px rgba(0,245,255,0.35);
+}
+
+.products-table img:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 25px var(--teal-primary);
+}
+
+/* LINKS */
+a {
+  text-decoration: none;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #061111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--teal-primary);
+  border-radius: 10px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  .products-table th,
+  .products-table td {
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+}
